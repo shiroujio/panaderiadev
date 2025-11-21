@@ -1,0 +1,1370 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  font-family: 'Poppins', sans-serif;
+  background-color: #F9F4F1;
+}
+
+.container {
+  display: grid;
+  min-height: 100vh;
+  grid-template-rows: auto 1fr auto;
+}
+
+main {
+  flex: 1;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 30px;
+}
+
+.navbar .logo {
+  display: flex;
+  align-items: center;
+  color: #960018;
+  text-decoration: none;
+}
+
+.navbar .logo img {
+  height: 32px;
+  margin-right: 10px;
+}
+
+
+.navbar ul {
+  display: flex;
+  gap: 15px;
+}
+
+.navbar ul li {
+  list-style: none;
+  margin: 20px 16px;
+}
+
+.navbar ul li a {
+  color: black;
+  font-size: 16px;
+  position: relative;
+}
+
+.navbar ul li a:hover {
+  color: #960018;
+
+}
+
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  /* Ocupa toda la altura de la ventana */
+  overflow: hidden;
+  /* Oculta posibles desbordes */
+}
+
+/* 2. Imagen de fondo al 100% con filtro */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('../imagenes/panaderia.png') center/cover no-repeat;
+  filter: brightness(0.7) contrast(1.1);
+  /* Ajusta brillo/contraste global */
+  z-index: 1;
+}
+
+/* 3. Overlay transparente con texto y botón alineados a la izquierda */
+.hero-overlay {
+  position: relative;
+  z-index: 2;
+  /* Sobre la capa de la imagen */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* Centra verticalmente */
+  align-items: flex-start;
+  /* Alinea a la izquierda */
+  width: 40%;
+  /* Ajusta ancho según diseño */
+  height: 100%;
+  padding: 2rem;
+  background-color: transparent;
+  /* Totalmente transparente */
+  color: #000;
+  /* Texto negro */
+}
+
+/* 4. Espaciado interno para el texto */
+.hero-overlay h1 {
+  margin: 0 0 0.5rem 0;
+  font-size: 2.5rem;
+  background-color: transparent;
+}
+
+.hero-overlay p {
+  margin: 0 0 1.5rem 0;
+  line-height: 1.4;
+  background-color: transparent;
+}
+
+/* 5. Botón con fondo semitransparente y texto negro */
+.hero-btn {
+  padding: 0.75rem 1.5rem;
+  background-color: rgba(255, 255, 255, 0.5);
+  color: #000;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+}
+
+.hero-btn:hover {
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 30px;
+  background-color: #242323;
+}
+
+.footer .logo {
+  display: flex;
+  align-items: center;
+  color: #F9F4F1;
+  text-decoration: none;
+  background-color: #242323;
+
+}
+
+.footer .logo img {
+  height: 32px;
+  margin-right: 10px;
+
+
+}
+
+.footer .logo .logo-text {
+  background-color: #242323;
+}
+
+
+.footer .footer-copy {
+  color: #F9F4F1;
+  background-color: #242323;
+}
+
+
+/* Contenedor relativo para el dropdown */
+.profile-dropdown {
+  position: relative;
+}
+
+/* Botón con icono + nombre */
+.profile-button {
+  background: none;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  padding: 0.25rem;
+}
+
+/* Icono de usuario */
+.avatar-icon {
+  font-size: 1.25rem;
+  color: #555;
+}
+
+/* Nombre de usuario al lado */
+.username {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Menú oculto por defecto */
+.dropdown-menu {
+  display: none !important;
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  right: 0;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 0;
+  min-width: 130px;
+  z-index: 100;
+}
+
+/* Mostrar sólo cuando .open */
+.profile-dropdown.open .dropdown-menu {
+  display: block !important;
+}
+
+/* Estilo para el botón Cerrar sesión */
+.dropdown-menu li {
+  margin: 0;
+}
+
+.dropdown-menu li button {
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  cursor: pointer;
+  color: #333;
+}
+
+.dropdown-menu li button:hover {
+  background-color: #f5f5f5;
+}
+
+/* Contenedor general */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  background: #F9F4F1;
+  min-height: calc(100vh - 60px);
+  /* Ajusta si tienes navbar de 60px */
+}
+
+/* Tarjeta de login */
+.login-card {
+  background: #960018;
+  border-radius: 12px;
+  overflow: hidden;
+  width: 100%;
+  max-width: 360px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* Encabezado con curva */
+.card-header {
+  position: relative;
+  background-color: #960018;
+  color: #ffd700;
+  text-align: center;
+  padding: 1rem 0 3rem;
+  /* espacio para curva SVG */
+}
+
+.card-header .logo {
+  font-size: 1.25rem;
+  font-weight: bold;
+  background-color: #960018;
+}
+
+.card-header .icon {
+  margin: 0.5rem auto 0;
+  width: 48px;
+  height: 48px;
+  background: #ffd700;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-header .icon .fa-user {
+  color: #960018;
+  font-size: 1.25rem;
+}
+
+/* SVG curva al pie del header */
+.card-header svg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40px;
+}
+
+/* Cuerpo del formulario */
+.card-body {
+  padding: 2rem 1.5rem;
+}
+
+.card-body h2 {
+  text-align: center;
+  font-size: 1.5rem;
+  color: #960018;
+  margin-bottom: 1.5rem;
+}
+
+/* Grupos de input */
+.input-group {
+  margin-bottom: 1.25rem;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: #960018;
+  box-shadow: 0 0 0 3px rgba(150, 0, 24, 0.15);
+}
+
+/* Botón ingresar */
+.btn-login {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: #ffd700;
+  color: #960018;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-login:hover {
+  background-color: #e6c200;
+}
+
+.btn-login:active {
+  transform: translateY(1px);
+}
+
+/* Mensaje de error */
+.error-message {
+  margin-top: 1rem;
+  text-align: center;
+  color: #d9534f;
+  font-size: 0.9rem;
+}
+
+#productosContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  /* ancho menor para tarjetas verticales */
+  gap: 15px;
+  padding: 10px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.card {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 6px rgb(0 0 0 / 0.12);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.2s ease;
+
+  height: 360px;
+  /* más alto */
+  max-width: 260px;
+  /* ancho fijo estrecho */
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card img {
+  width: 100%;
+  height: 140px;
+  object-fit: contain;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.card h2 {
+
+  margin: 0 0 8px;
+  color: #333;
+  height: 40px;
+  /* limita alto del título para evitar romper diseño */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card p {
+  font-size: 16px;
+  color: #555;
+  margin: 4px 0;
+  flex-grow: 1;
+  /* para empujar botón hacia abajo */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card p.price-stock {
+  font-weight: 600;
+  color: #111;
+  margin-bottom: 8px;
+}
+
+.card button {
+  background-color: #007bff;
+  border: none;
+  padding: 8px 12px;
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  width: 100%;
+  height: 38px;
+}
+
+.card button:hover {
+  background-color: #0056b3;
+}
+
+#categoriaFiltro {
+  display: block;
+  margin: 20px auto;
+  padding: 6px 12px;
+  font-size: 1rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  max-width: 280px;
+  width: 90%;
+}
+
+#mensajeStock {
+  text-align: center;
+  font-weight: 600;
+  color: #cc0000;
+  margin-top: 10px;
+}
+
+/* Contenedor principal del carrito que centra y da margen */
+#carritoContainer {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 15px;
+  background-color: #fafafa;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Tabla para mostrar los productos */
+.tabla-carrito {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+.tabla-carrito th,
+.tabla-carrito td {
+  border: 1px solid #ddd;
+  padding: 12px 10px;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 1rem;
+  color: #333;
+}
+
+.tabla-carrito th {
+  background-color: #e9ecef;
+  font-weight: 700;
+}
+
+/* Imagen pequeña y con margen a la derecha */
+.img-carrito {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  border-radius: 6px;
+  margin-right: 12px;
+  vertical-align: middle;
+}
+
+/* Celda con nombre del producto alineada a la izquierda */
+.nombre-producto {
+  text-align: left;
+  display: flex;
+  align-items: center;
+}
+
+/* Botones para aumentar, disminuir y eliminar */
+.tabla-carrito button {
+  padding: 6px 14px;
+  margin: 0 5px;
+  background-color: #007bff;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  user-select: none;
+}
+
+.tabla-carrito button:hover {
+  background-color: #0056b3;
+}
+
+/* Cantidad entre botones */
+.cantidad {
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin: 0 10px;
+  min-width: 24px;
+  display: inline-block;
+}
+
+/* Contenedor total */
+#totalContainer {
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-align: right;
+  margin-bottom: 15px;
+  color: #222;
+  width: 100%;
+}
+
+#metodoPago {
+  width: 100%;
+  max-width: 300px;
+  padding: 10px 12px;
+  font-size: 1rem;
+  border: 2px solid #007bff;
+  /* azul vibrante */
+  border-radius: 6px;
+  background-color: #fff;
+  color: #333;
+  transition: border-color 0.3s ease;
+  cursor: pointer;
+}
+
+#metodoPago:focus {
+  outline: none;
+  border-color: #0056b3;
+  /* azul oscuro al enfocar */
+  box-shadow: 0 0 6px rgba(0, 123, 255, 0.5);
+}
+
+/* Contenedor para pago + botón */
+#pagoFinalizarWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+#facturaSection {
+  margin-top: 20px;
+  border: 1px solid #ccc;
+  padding: 15px;
+  background: #fafafa;
+  max-width: 700px;
+}
+
+#facturaSection table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+#facturaSection th,
+#facturaSection td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+}
+
+#facturaSection th {
+  background-color: #f2f2f2;
+}
+
+#cerrarFacturaBtn {
+  margin-top: 15px;
+  padding: 8px 12px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+#cerrarFacturaBtn:hover {
+  background-color: #0056b3;
+}
+
+#historialContainer {
+  margin: 20px auto;
+  max-width: 900px;
+  background-color: #fff;
+  padding: 15px 25px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Tabla historial */
+#historialContainer table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+
+#historialContainer thead tr {
+  background-color: #f0f0f0;
+}
+
+#historialContainer th,
+#historialContainer td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Filas alternadas para mejor lectura */
+#historialContainer tbody tr:nth-child(even) {
+  background-color: #fafafa;
+}
+
+/* Botón "Ver factura" */
+#historialContainer button.ver-factura {
+  background-color: #2d89ef;
+  color: white;
+  border: none;
+  padding: 7px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-weight: 600;
+}
+
+#historialContainer button.ver-factura:hover {
+  background-color: #1b5dbf;
+}
+
+/* Mensaje para cuando no hay historial */
+#historialContainer p {
+  font-size: 18px;
+  color: #555;
+  text-align: center;
+  margin-top: 30px;
+}
+
+.containerrp {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 20px;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  /* Centra todo el contenido del contenedor */
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+.filtros {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+input[type="date"] {
+  padding: 8px 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+#btnFiltrar {
+  padding: 9px 15px;
+  background-color: #2196F3;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#btnFiltrar:hover {
+  background-color: #1976D2;
+}
+
+#reporteVentas {
+  margin-top: 20px;
+  overflow-x: auto;
+  display: flex;
+  justify-content: center;
+}
+
+#reporteVentas table {
+  width: 95%;
+  max-width: 1000px;
+  margin: 0 auto 30px auto;
+  /* Margen inferior de 30px para espacio abajo */
+  border-collapse: collapse;
+  font-size: 14px;
+  background-color: #fff;
+}
+
+#reporteVentas th,
+#reporteVentas td {
+  padding: 12px 10px;
+  text-align: center;
+  border: 1px solid #ddd;
+}
+
+#reporteVentas th {
+  background-color: #4CAF50;
+  color: white;
+  text-transform: uppercase;
+}
+
+#reporteVentas tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+#reporteVentas tr:hover {
+  background-color: #f1f1f1;
+}
+
+.registro-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  background: #F9F4F1;
+  min-height: calc(100vh - 60px);
+}
+
+/* Tarjeta de registro */
+.registro-card {
+  background: #960018;
+  border-radius: 12px;
+  overflow: hidden;
+  width: 100%;
+  max-width: 360px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* Encabezado con curva */
+.card-header {
+  position: relative;
+  background-color: #960018;
+  color: #ffd700;
+  text-align: center;
+  padding: 1rem 0 3rem;
+}
+
+.card-header .logo {
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.card-header .icon {
+  margin: 0.5rem auto 0;
+  width: 48px;
+  height: 48px;
+  background: #ffd700;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-header .icon .fa-user-plus {
+  color: #960018;
+  font-size: 1.25rem;
+}
+
+.card-header svg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40px;
+}
+
+/* Cuerpo del formulario */
+.card-body {
+  padding: 2rem 1.5rem;
+}
+
+.card-body h2 {
+  text-align: center;
+  font-size: 1.5rem;
+  color: #960018;
+  margin-bottom: 1.5rem;
+}
+
+/* Grupos de input */
+.input-group {
+  margin-bottom: 1.25rem;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: #960018;
+  box-shadow: 0 0 0 3px rgba(150, 0, 24, 0.15);
+}
+
+/* Botón registratieon */
+.btn-registro {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: #ffd700;
+  color: #960018;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-registro:hover {
+  background-color: #e6c200;
+}
+
+/* Mensaje de error */
+.error-message {
+  margin-top: 1rem;
+  text-align: center;
+  color: #ff3333;
+}
+
+.containeradminproductos {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  font-family: sans-serif;
+}
+
+/* Título */
+.containeradminproductos h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+/* Tabla de productos */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 40px;
+}
+
+th,
+td {
+  padding: 12px;
+  text-align: center;
+  border: 1px solid #ddd;
+}
+
+th {
+  background-color: #4CAF50;
+  color: white;
+  text-transform: uppercase;
+}
+
+tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+tr:hover {
+  background-color: #f1f1f1;
+}
+
+/* Botones */
+button {
+  padding: 7px 12px;
+  margin: 3px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+button[disabled] {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+/* Formulario */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+
+form input[type="text"],
+form input[type="number"],
+form input[type="file"],
+form textarea,
+form select {
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+form button[type="submit"],
+form button[type="button"] {
+  background-color: #2196F3;
+  color: white;
+}
+
+form button[type="submit"]:hover,
+form button[type="button"]:hover {
+  background-color: #1976D2;
+}
+
+
+.form-container {
+  background-color: #ffffff;
+  max-width: 600px;
+  margin: auto;
+  padding: 30px 25px;
+  border-radius: 10px;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #333;
+}
+
+label {
+  display: block;
+  margin-top: 15px;
+  font-weight: 600;
+  color: #555;
+}
+
+select,
+input[type="number"] {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+  background-color: #fafafa;
+  box-sizing: border-box;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 25px;
+  font-size: 16px;
+  background-color: #007bcd;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #005fa3;
+}
+
+
+/* Contenedor principal dentro de main */
+compracontainer {
+  display: block;
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 1.5rem 2rem;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+}
+
+/* Tarjetas comunes */
+.tarjeta {
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  padding: 1rem 1.5rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  margin-bottom: 2rem;
+}
+
+/* Formulario de compra */
+.compra-formulario h2 {
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+  font-size: 1.8rem;
+  color: #004085;
+}
+
+/* Etiquetas */
+label {
+  display: block;
+  margin-top: 1rem;
+  font-weight: 600;
+  color: #222;
+}
+
+/* Inputs y selects */
+.input-control, .select-control {
+  width: 100%;
+  padding: 0.45rem 0.75rem;
+  margin-top: 0.25rem;
+  border: 1.5px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.input-control:focus, .select-control:focus {
+  border-color: #0056b3;
+  outline: none;
+  box-shadow: 0 0 5px rgba(0, 86, 179, 0.4);
+}
+
+/* Botones primarios */
+.btn-primario {
+  margin-top: 1.5rem;
+  padding: 0.6rem 1.2rem;
+  background-color: #0056b3;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+
+.btn-primario:hover {
+  background-color: #003d80;
+}
+
+/* Botones secundarios */
+.btn-secundario {
+  margin-top: 1rem;
+  margin-left: 0.5rem;
+  padding: 0.5rem 1rem;
+  background-color: #6c757d;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+
+.btn-secundario:hover {
+  background-color: #565e64;
+}
+
+/* Tabla detalle */
+.tabla-detalle {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.tabla-detalle th, .tabla-detalle td {
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+  font-size: 1rem;
+}
+
+.tabla-detalle th {
+  background-color: #e9ecef;
+  font-weight: 700;
+  color: #004085;
+}
+
+
+.btn-editar, .btn-eliminar {
+  padding: 0.3rem 0.6rem;
+  margin: 0 2px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s;
+}
+
+.btn-editar {
+  background-color: #17a2b8;
+  color: white;
+}
+
+.btn-editar:hover {
+  background-color: #138496;
+}
+
+.btn-eliminar {
+  background-color: #dc3545;
+  color: white;
+}
+
+.btn-eliminar:hover {
+  background-color: #bd2130;
+}
+/* General */
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+  margin: 20px;
+}
+
+/* Contenedor principal */
+.containermateriaprima {
+  background: white;
+  padding: 20px;
+  max-width: 900px;
+  margin: auto;
+  border-radius: 5px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.1);
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Tabla */
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla th, .tabla td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
+}
+
+.tabla th {
+  background-color: #007BFF;
+  color: white;
+}
+
+/* Botones */
+button {
+  cursor: pointer;
+  padding: 5px 10px;
+  margin: 2px;
+  border: none;
+  border-radius: 3px;
+  color: white;
+}
+
+.btn-editar {
+  background-color: #28a745;
+}
+
+.btn-cambiar-estado {
+  background-color: #dc3545;
+}
+
+/* ------------------------------ */
+/*           MODAL               */
+/* ------------------------------ */
+
+/* Oculto por defecto */
+.modal {
+  display: none; /* Ocultar hasta que se active con JS */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Contenido del modal */
+.modal-content {
+  background: white;
+  padding: 20px;
+  width: 400px;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.modal-content input[type="text"],
+.modal-content textarea {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+}
+
+/* Botones dentro del modal */
+.modal-actions {
+  text-align: right;
+}
+
+.modal-actions button {
+  margin-left: 10px;
+  min-width: 90px;
+}
+
+/* ------------------------------ */
+/*          RESPONSIVE           */
+/* ------------------------------ */
+@media (max-width: 600px) {
+  .containermateriaprima {
+    padding: 1rem;
+    margin: 1rem;
+  }
+
+  .modal-content {
+    width: 90%;
+    padding: 1rem;
+  }
+}
+
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 10;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+  background: #fff;
+  margin: 10% auto;
+  padding: 20px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 400px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button#btnCancelarProveedor {
+  background-color: #28a745;
+}
+
+button#btnGuardarProveedor {
+  background-color: #28a745;
+  color: white;
+}
+
+
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 500px;
+  margin: 20px auto;
+}
+
+input, textarea, button {
+  padding: 10px;
+  font-size: 1rem;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+button {
+  background-color: #007bff;
+  color: white;
+  cursor: pointer;
+  border: none;
+}
+
+button:hover {
+  background-color: #0056b3;
+}

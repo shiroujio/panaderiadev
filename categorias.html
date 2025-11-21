@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gestión de Categorías</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+    <link rel="stylesheet" href="assets/css/navbar.css" />
+    <link rel="stylesheet" href="assets/css/categoria.css" />
+</head>
+<!-- ... resto del head ... -->
+<body>
+    <div class="container">
+        <div id="navbar"></div>
+
+        <div class="content">
+            <h1>Categorías</h1>
+
+            <!-- Botón agregar -->
+            <div style="margin-bottom: 1rem;">
+                <button id="btnNuevo" class="btn-nuevo">
+                    <i class="fas fa-plus"></i> Agregar nueva categoría
+                </button>
+            </div>
+
+            <!-- Formulario envuelto en tarjeta visual -->
+            <div class="card-form">
+                <h2>Formulario de Categoría</h2>
+                <form id="formCategoria">
+                    <input type="hidden" id="idCategoria" />
+                    <div class="input-group">
+                        <label for="nombreCategoria">Nombre de categoría</label>
+                        <input type="text" id="nombreCategoria" placeholder="Ej: Pastelería" required />
+                    </div>
+                    <button id="btnGuardar" type="submit" disabled>Guardar</button>
+                    <button id="btnCancelar" type="button">Cancelar</button>
+                </form>
+            </div>
+
+            <!-- Tabla de resultados -->
+            <table id="tablaCategorias">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+
+            <div id="mensaje"></div>
+        </div>
+
+        <div id="footer"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="assets/js/main.js"></script>
+    <script src="assets/js/categoria.js"></script>
+</body>
+</html>
+
+
+</html>

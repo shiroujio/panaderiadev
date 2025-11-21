@@ -1,0 +1,14 @@
+function agregarAlCarrito(idProducto, cantidad = 1) {
+  // Obtener carrito actual o crear uno vacío
+  let carrito = JSON.parse(localStorage.getItem('carrito')) || {};
+
+  // Sumar cantidad si producto ya existe
+  if (carrito[idProducto]) {
+    carrito[idProducto] += cantidad;
+  } else {
+    carrito[idProducto] = cantidad;
+  }
+
+  // Guardar carrito actualizado en localStorage
+  localStorage.setItem('carrito', JSON.stringify(carrito));
+}

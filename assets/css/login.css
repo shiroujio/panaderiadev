@@ -1,0 +1,204 @@
+/* ====== LOGIN CARD BASE ====== */
+.login-card {
+  max-width: 350px; /* antes 400px */
+  margin: 2.5rem auto; /* antes 3rem */
+  background-color: #f9f4f1;
+  border-radius: 10px; /* antes 12px */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06); /* un poco menos sombra */
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Poppins', sans-serif;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.login-card:hover {
+  transform: translateY(-4px); /* antes -5px */
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1); /* menos fuerte */
+}
+
+/* ====== HEADER CON CURVA ====== */
+.card-header {
+  position: relative;
+  background: linear-gradient(135deg, #FFD700 0%, #960018 100%);
+  padding: 1.6rem 1.2rem 3.2rem; /* antes 2rem 1.5rem 4rem */
+  text-align: center;
+  color: #f9f4f1;
+  font-weight: 700;
+  font-size: 1.5rem; /* antes 1.75rem */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem; /* antes 0.75rem */
+  box-shadow: 0 3px 6px rgba(150, 0, 24, 0.35); /* menos sombra */
+}
+
+.card-header .logo {
+  font-weight: 800;
+  letter-spacing: 0.04em; /* antes 0.05em */
+  text-shadow: 0 1.5px 5px rgba(0, 0, 0, 0.25);
+}
+
+.card-header .icon {
+  font-size: 2.1rem; /* antes 2.5rem */
+  color: #f9f4f1;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,0.25));
+}
+
+.card-header svg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40px; /* antes 50px */
+  display: block;
+  fill: #f9f4f1;
+  filter: drop-shadow(0 1.5px 1.5px rgba(0,0,0,0.08));
+}
+
+/* ====== CUERPO DEL FORM ====== */
+.card-body {
+  padding: 1.6rem 1.6rem 2.4rem; /* antes 2rem 2rem 3rem */
+  background-color: #f9f4f1;
+  color: #333;
+}
+
+.card-body h2 {
+  margin-bottom: 1.6rem; /* antes 2rem */
+  font-weight: 700;
+  font-size: 1.7rem; /* antes 2rem */
+  text-align: center;
+  color: #444;
+  letter-spacing: 0.025em; /* antes 0.03em */
+}
+
+.input-group {
+  margin-bottom: 1.2rem; /* antes 1.5rem */
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group label {
+  font-weight: 600;
+  margin-bottom: 0.5rem; /* antes 0.6rem */
+  color: #555;
+  letter-spacing: 0.015em; /* antes 0.02em */
+}
+
+.input-group input {
+  padding: 0.55rem 0.9rem; /* antes 0.65rem 1rem */
+  border: 1.5px solid #f9f4f1; /* antes 1.8px */
+  border-radius: 6px; /* antes 8px */
+  font-size: 1rem; /* antes 1.1rem */
+  transition: border-color 0.3s, box-shadow 0.3s;
+  font-weight: 500;
+}
+
+.input-group input::placeholder {
+  color: #aaa;
+  font-weight: 400;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: #960018;
+  box-shadow: 0 0 6px rgba(150, 0, 24, 0.35); /* antes 8px, sombra menos intensa */
+}
+
+/* ====== BOTÓN ====== */
+.btn-login {
+  width: 100%;
+  padding: 0.75rem; /* antes 0.85rem */
+  background: linear-gradient(135deg, #FFD700 0%, #960018 100%);
+  color: white;
+  font-weight: 700;
+  font-size: 1rem; /* antes 1.1rem */
+  border: none;
+  border-radius: 6px; /* antes 8px */
+  cursor: pointer;
+  transition: background 0.3s ease;
+  box-shadow: 0 3px 8px rgba(150, 0, 24, 0.35); /* antes 4px 10px */
+}
+
+.btn-login:hover {
+  background: linear-gradient(135deg, #FFD700 0%, #960018 100%);
+  box-shadow: 0 5px 12px rgba(101, 83, 237, 0.5); /* antes 6px 15px */
+}
+
+/* ====== MENSAJE ERROR ====== */
+.error-message {
+  margin-top: 0.8rem; /* antes 1rem */
+  color: #d93025;
+  font-weight: 600;
+  text-align: center;
+  min-height: 1.1em; /* antes 1.2em */
+  font-size: 0.85rem; /* antes 0.95rem */
+  letter-spacing: 0.015em; /* antes 0.02em */
+}
+
+/* ====== RESPONSIVE ====== */
+
+/* XS - Mobile (menos de 576px) */
+@media (max-width: 575.98px) {
+  .login-card {
+    margin: 0.8rem; /* antes 1rem */
+    max-width: 100%;
+  }
+  .card-header {
+    padding: 1.2rem 0.8rem 2.4rem; /* antes 1.5rem 1rem 3rem */
+    font-size: 1.1rem; /* antes 1.3rem */
+  }
+  .btn-login {
+    font-size: 0.9rem; /* antes 1rem */
+  }
+}
+
+/* SM - Tablets pequeños (576px a 767.98px) */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .login-card {
+    max-width: 330px; /* antes 380px */
+  }
+  .card-header {
+    font-size: 1.3rem; /* antes 1.5rem */
+  }
+}
+
+/* MD - Tablets grandes (768px a 991.98px) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .login-card {
+    max-width: 370px; /* antes 420px */
+  }
+  .card-header {
+    font-size: 1.45rem; /* antes 1.7rem */
+  }
+}
+
+/* LG - Escritorio pequeño (992px a 1199.98px) */
+@media (min-width: 992px) {
+  .login-card {
+    max-width: 390px; /* antes 440px */
+  }
+  .card-header {
+    font-size: 1.55rem; /* antes 1.8rem */
+  }
+}
+
+/* XL - Escritorio mediano (1200px a 1399.98px) */
+@media (min-width: 1200px) {
+  .login-card {
+    max-width: 410px; /* antes 460px */
+  }
+  .card-header {
+    font-size: 1.65rem; /* antes 1.9rem */
+  }
+}
+
+/* XXL - Escritorio grande (1400px en adelante) */
+@media (min-width: 1400px) {
+  .login-card {
+    max-width: 440px; /* antes 500px */
+  }
+  .card-header {
+    font-size: 1.75rem; /* antes 2rem */
+  }
+}

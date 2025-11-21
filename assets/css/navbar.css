@@ -1,0 +1,345 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #f9f4f1;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ========== BASE GENERAL NAVBAR ========== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 1rem;
+  background-color: #f9f4f1;
+  position: relative;
+  z-index: 10;
+}
+
+.navbar .logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: #333;
+}
+
+.logo img {
+  height: 40px;
+  margin-right: 10px;
+}
+
+.nav-list {
+  display: flex;
+  list-style: none;
+  gap: 1rem;
+}
+
+.nav-list li a,
+.nav-list li button {
+  text-decoration: none;
+  border: none;
+  background: none;
+  color: #333;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 1.8rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Dropdown */
+.profile-dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  background: #f9f4f1;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  display: none;
+  min-width: 150px;
+  z-index: 100;
+}
+
+.profile-dropdown.open .dropdown-menu {
+  display: block;
+}
+
+/* ========== XS: <576px ========== */
+@media (max-width: 575.98px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-list {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #f9f4f1;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 1rem 0;
+  }
+
+  .nav-list.show {
+    display: flex;
+  }
+
+  .nav-list li {
+    padding: 0.75rem 1.5rem;
+    border-top: 1px solid #f9f4f1;
+  }
+
+  /* Dropdown menú dentro del menú móvil */
+  .dropdown-menu {
+    position: static;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .footer {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.5rem;
+  }
+
+  .footer .logo {
+    justify-content: center;
+    margin-bottom: 0;
+  }
+}
+
+/* ========== SM: ≥576px y <768px ========== */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-list {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #f9f4f1;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 1rem 0;
+  }
+
+  .nav-list.show {
+    display: flex;
+  }
+
+  .nav-list li {
+    padding: 0.75rem 1.5rem;
+    border-top: 1px solid #f9f4f1;
+  }
+
+  /* Dropdown menú dentro del menú móvil */
+  .dropdown-menu {
+    position: static;
+    background: transparent;
+    box-shadow: none;
+  }
+}
+
+/* ========== MD: ≥768px ========== */
+@media (min-width: 768px) {
+  .menu-toggle {
+    display: none;
+  }
+
+  .nav-list {
+    display: flex !important;
+    flex-direction: row;
+    position: static;
+    width: auto;
+    background: none;
+    box-shadow: none;
+  }
+
+  .nav-list li {
+    border: none;
+    padding: 0;
+  }
+
+  .dropdown-menu {
+    display: none;
+    position: absolute;
+    background: #f9f4f1;
+    top: 100%;
+    right: 0;
+    min-width: 150px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  /* NO hover aquí, solo toggle JS */
+  /* El menú solo se muestra con .open agregado desde JS */
+}
+
+/* ========== LG: ≥992px ========== */
+@media (min-width: 992px) {
+  .nav-list li a,
+  .nav-list li button {
+    font-size: 1rem;
+  }
+}
+
+/* ========== XL: ≥1200px ========== */
+@media (min-width: 1200px) {
+  .logo img {
+    height: 45px;
+  }
+
+  .nav-list li a,
+  .nav-list li button {
+    font-size: 1.05rem;
+  }
+}
+
+/* ========== XXL: ≥1400px ========== */
+@media (min-width: 1400px) {
+  .navbar {
+    padding: 1.5rem 3rem;
+  }
+
+  .nav-list {
+    gap: 2rem;
+  }
+
+  .nav-list li a,
+  .nav-list li button {
+    font-size: 1.1rem;
+  }
+}
+
+/* ======= HERO ======= */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  /* Ocupa toda la altura de la ventana */
+  overflow: hidden;
+  /* Oculta posibles desbordes */
+}
+
+/* Imagen de fondo al 100% con filtro */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("../imagenes/panaderia.png") center/cover no-repeat;
+  filter: brightness(0.7) contrast(1.1);
+  /* Ajusta brillo/contraste global */
+  z-index: 1;
+}
+
+/* Overlay transparente con texto y botón alineados a la izquierda */
+.hero-overlay {
+  position: relative;
+  z-index: 2;
+  /* Sobre la capa de la imagen */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* Centra verticalmente */
+  align-items: flex-start;
+  /* Alinea a la izquierda */
+  width: 40%;
+  /* Ajusta ancho según diseño */
+  height: 100%;
+  padding: 2rem;
+  background-color: transparent;
+  /* Totalmente transparente */
+  color: #000;
+  /* Texto negro */
+}
+
+.hero-overlay h1 {
+  margin: 0 0 0.5rem 0;
+  font-size: 2.5rem;
+  background-color: transparent;
+}
+
+.hero-overlay p {
+  margin: 0 0 1.5rem 0;
+  line-height: 1.4;
+  background-color: transparent;
+}
+
+.hero-btn {
+  padding: 0.75rem 1.5rem;
+  background-color: rgba(255, 255, 255, 0.5);
+  color: #000;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+}
+
+.hero-btn:hover {
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+/* ========== LAYOUT GENERAL ========== */
+.container {
+  display: grid;
+  min-height: 100dvh;
+  grid-template-rows: auto 1fr auto;
+}
+
+
+.content {
+  flex: 1;
+}
+/* ======= FOOTER ======= */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 30px;
+  background-color: #242323;
+  position: relative;
+  bottom: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.footer .logo {
+  display: flex;
+  align-items: center;
+  color: #f9f4f1;
+  text-decoration: none;
+  background-color: #242323;
+}
+
+.footer .logo img {
+  height: 32px;
+  margin-right: 10px;
+}
+
+.footer .logo .logo-text {
+  background-color: #242323;
+}
+
+.footer .footer-copy {
+  color: #f9f4f1;
+  background-color: #242323;
+}

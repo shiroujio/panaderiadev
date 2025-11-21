@@ -1,0 +1,213 @@
+/* ====== FORMULARIO TARJETA ====== */
+.card-form {
+  background-color: #f9f4f1;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  padding: 1.8rem 1.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+.card-form h2 {
+  font-size: 1.4rem;
+  color: #444;
+  font-weight: 600;
+  margin-bottom: 1.2rem;
+  text-align: center;
+}
+
+/* ====== CAMPOS DEL FORMULARIO ====== */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.2rem;
+}
+
+.input-group label {
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 0.4rem;
+}
+
+.input-group input {
+  padding: 0.6rem 1rem;
+  border: 1.5px solid #f9f4f1;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: 0.3s border-color, 0.3s box-shadow;
+}
+
+.input-group input:focus {
+  border-color: #960018;
+  box-shadow: 0 0 6px rgba(150, 0, 24, 0.35);
+  outline: none;
+}
+
+/* ====== BOTONES GUARDAR Y CANCELAR ====== */
+
+#btnGuardar,
+#btnCancelar {
+  width: 100%;
+  padding: 0.75rem;
+  color: white;
+  font-weight: 700;
+  font-size: 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(150, 0, 24, 0.35);
+  transition: 0.3s;
+  margin-top: 0.6rem;
+  user-select: none;
+}
+
+/* Color botón Guardar (verde) */
+#btnGuardar {
+  background: #198754;
+}
+
+#btnGuardar:hover:not(:disabled) {
+  background: #157347;
+  box-shadow: 0 5px 12px rgba(101, 83, 237, 0.5);
+}
+
+/* Color botón Cancelar (gris oscuro) */
+#btnCancelar {
+  background: #6c757d;
+}
+
+#btnCancelar:hover:not(:disabled) {
+  background: #5a6268;
+  box-shadow: 0 5px 12px rgba(80, 80, 80, 0.5);
+}
+
+/* Estado deshabilitado para ambos botones */
+#btnGuardar:disabled,
+#btnCancelar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ====== TABLA DE CATEGORÍAS ====== */
+#tablaCategorias {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+#tablaCategorias thead {
+  background: linear-gradient(135deg, #FFD700 0%, #960018 100%);
+  color: #fff;
+}
+
+#tablaCategorias th,
+#tablaCategorias td {
+  padding: 0.85rem 1rem;
+  text-align: center;
+  font-size: 0.95rem;
+  border-bottom: 1px solid #eee;
+}
+
+#tablaCategorias tbody tr:hover {
+  background-color: #f2f2f2;
+}
+
+#tablaCategorias button {
+  background-color: #198754;
+  border: none;
+  color: white;
+  padding: 0.45rem 0.8rem;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  margin: 0 0.2rem;
+  transition: 0.2s background-color;
+}
+
+#tablaCategorias button:hover {
+  background-color: #157347;
+}
+
+#tablaCategorias .btn-baja {
+  background-color: #dc3545;
+}
+
+#tablaCategorias .btn-baja:hover {
+  background-color: #bb2d3b;
+}
+
+/* ====== MENSAJE ====== */
+#mensaje {
+  text-align: center;
+  margin-top: 1rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #d93025;
+}
+
+/* ====== RESPONSIVE ====== */
+
+/* XS - Mobile */
+@media (max-width: 575.98px) {
+  .card-form {
+    padding: 1rem;
+  }
+
+  .input-group input {
+    font-size: 0.95rem;
+  }
+
+  #btnGuardar,
+  #btnCancelar {
+    font-size: 0.95rem;
+  }
+
+  #tablaCategorias th,
+  #tablaCategorias td {
+    font-size: 0.85rem;
+    padding: 0.6rem;
+  }
+
+  #tablaCategorias button {
+    font-size: 0.75rem;
+    padding: 0.35rem 0.6rem;
+  }
+}
+
+/* SM - Tablets pequeños */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .card-form h2 {
+    font-size: 1.3rem;
+  }
+}
+
+/* MD - Tablets grandes */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .card-form h2 {
+    font-size: 1.4rem;
+  }
+}
+
+/* LG - Escritorio pequeño */
+@media (min-width: 992px) {
+  .card-form h2 {
+    font-size: 1.5rem;
+  }
+}
+
+/* XL - Escritorio mediano */
+@media (min-width: 1200px) {
+  .card-form h2 {
+    font-size: 1.6rem;
+  }
+}
+
+/* XXL - Escritorio grande */
+@media (min-width: 1400px) {
+  .card-form h2 {
+    font-size: 1.7rem;
+  }
+}

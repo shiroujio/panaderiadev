@@ -1,0 +1,171 @@
+/* ====== FORM CARD BASE ====== */
+.card-form {
+  max-width: 350px; /* base */
+  margin: 2.5rem auto;
+  background-color: #f9f4f1;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Poppins', sans-serif;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-form:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* ====== HEADER CON CURVA ====== */
+.card-form > h2 {
+  position: relative;
+  background: linear-gradient(135deg, #FFD700 0%, #960018 100%);
+  padding: 1.6rem 1.2rem 3.2rem;
+  text-align: center;
+  color: #f9f4f1;
+  font-weight: 700;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  box-shadow: 0 3px 6px rgba(150, 0, 24, 0.35);
+  margin: 0;
+  border-radius: 10px 10px 0 0;
+}
+
+/* ====== INPUT GROUP ====== */
+.input-group {
+  margin: 1rem 1.6rem 1.2rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group label {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #555;
+  letter-spacing: 0.015em;
+}
+
+.input-group input {
+  padding: 0.55rem 0.9rem;
+  border: 1.5px solid #f9f4f1;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  font-weight: 500;
+}
+
+.input-group input::placeholder {
+  color: #aaa;
+  font-weight: 400;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: #960018;
+  box-shadow: 0 0 6px rgba(150, 0, 24, 0.35);
+}
+
+/* ====== BOTÓN ====== */
+.btn-login, button[type="submit"] {
+  width: calc(100% - 3.2rem);
+  margin: 0 1.6rem 1.6rem 1.6rem;
+  padding: 0.75rem;
+  background: linear-gradient(135deg, #FFD700 0%, #960018 100%);
+  color: white;
+  font-weight: 700;
+  font-size: 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  box-shadow: 0 3px 8px rgba(150, 0, 24, 0.35);
+}
+
+.btn-login:hover, button[type="submit"]:hover {
+  background: linear-gradient(135deg, #FFD700 0%, #960018 100%);
+  box-shadow: 0 5px 12px rgba(101, 83, 237, 0.5);
+}
+
+/* ====== MENSAJE ====== */
+#error-message, #mensaje {
+  margin: 0 1.6rem 1rem 1.6rem;
+  color: #d93025;
+  font-weight: 600;
+  text-align: center;
+  min-height: 1.1em;
+  font-size: 0.85rem;
+  letter-spacing: 0.015em;
+}
+
+/* ====== RESPONSIVE ====== */
+
+/* XS - Mobile (menos de 576px) */
+@media (max-width: 575.98px) {
+  .card-form {
+    margin: 0.8rem;
+    max-width: 100%;
+  }
+  .card-form > h2 {
+    padding: 1.2rem 0.8rem 2.4rem;
+    font-size: 1.1rem;
+  }
+  .btn-login, button[type="submit"] {
+    font-size: 0.9rem;
+    margin: 0 0.8rem 1rem 0.8rem;
+    width: calc(100% - 1.6rem);
+  }
+}
+
+/* SM - Tablets pequeños (576px a 767.98px) */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .card-form {
+    max-width: 330px;
+  }
+  .card-form > h2 {
+    font-size: 1.3rem;
+  }
+}
+
+/* MD - Tablets grandes (768px a 991.98px) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .card-form {
+    max-width: 370px;
+  }
+  .card-form > h2 {
+    font-size: 1.45rem;
+  }
+}
+
+/* LG - Escritorio pequeño (992px a 1199.98px) */
+@media (min-width: 992px) {
+  .card-form {
+    max-width: 390px;
+  }
+  .card-form > h2 {
+    font-size: 1.55rem;
+  }
+}
+
+/* XL - Escritorio mediano (1200px a 1399.98px) */
+@media (min-width: 1200px) {
+  .card-form {
+    max-width: 410px;
+  }
+  .card-form > h2 {
+    font-size: 1.65rem;
+  }
+}
+
+/* XXL - Escritorio grande (1400px en adelante) */
+@media (min-width: 1400px) {
+  .card-form {
+    max-width: 440px;
+  }
+  .card-form > h2 {
+    font-size: 1.75rem;
+  }
+}

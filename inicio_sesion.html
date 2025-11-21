@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iniciar Sesión</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+
+  <link rel="stylesheet" href="./assets/css/navbar.css" />
+  <link rel="stylesheet" href="./assets/css/login.css" />
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div id="navbar"></div>
+
+    <div class="content">
+      <div class="login-card">
+        <!-- Encabezado con curva -->
+        <div class="card-header">
+          <div class="logo">Panadería Trigo Dorado</div>
+          <div class="icon"><i class="fas fa-user"></i></div>
+          
+            <path d="M0,80 C150,0 350,0 500,80 L500,0 L0,0 Z" fill="#fff" />
+          </svg>
+        </div>
+
+        <!-- Cuerpo del formulario -->
+        <div class="card-body">
+          <h2>Iniciar Sesión</h2>
+          <form id="loginForm" method="POST" action="controllers/login.php">
+            <div class="input-group">
+              <label for="nombre_usuario">Usuario</label>
+               <input type="text" id="nombre_usuario" name="usuario" required placeholder="Tu usuario" />
+            </div>
+            <div class="input-group">
+              <label for="contrasena">Contraseña</label>
+              <input type="password" id="contrasena" name="contrasena" required placeholder="•••••••" />
+            </div>
+            <button type="submit" class="btn-login">Ingresar</button>
+          </form>
+
+          <p id="mensajeError" class="error-message"></p>
+        </div>
+      </div>
+    </div>
+
+    <div id="footer"></div>
+
+  </div>
+
+  <script type="module" src="./assets/js/main.js"></script>
+  <script type="module" src="./assets/js/login.js"></script
+
+
+
+</body>
+
+</html>

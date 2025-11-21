@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro de Usuario</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/navbar.css" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div id="navbar"></div>
+    <main class="registro-container">
+      <div class="registro-card">
+        <!-- Encabezado con curva -->
+        <div class="card-header">
+          <div class="logo">Panadería Trigo Dorado</div>
+          <div class="icon"><i class="fas fa-user-plus"></i></div>
+          <svg viewBox="0 0 500 80" preserveAspectRatio="none">
+            <path d="M0,80 C150,0 350,0 500,80 L500,0 L0,0 Z" fill="#fff" />
+          </svg>
+        </div>
+        <!-- Cuerpo del formulario -->
+        <div class="card-body">
+          <h2>Registro de Usuario</h2>
+          <form id="registroForm">
+            <div class="input-group">
+              <label for="nombre">Nombre</label>
+              <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre" />
+            </div>
+            <div class="input-group">
+              <label for="apellido">Apellido</label>
+              <input type="text" id="apellido" name="apellido" required placeholder="Tu apellido" />
+            </div>
+            <div class="input-group">
+              <label for="telefono">Teléfono</label>
+              <input type="text" id="telefono" name="telefono" maxlength="8" required placeholder="12345678" />
+            </div>
+            <div class="input-group">
+              <label for="direccion">Dirección</label>
+              <input type="text" id="direccion" name="direccion" required placeholder="Tu dirección" />
+            </div>
+            <div class="input-group">
+              <label for="nombre_usuario">Usuario</label>
+              <input type="text" id="nombre_usuario" name="nombre_usuario" required placeholder="Tu usuario" />
+            </div>
+            <div class="input-group">
+              <label for="contrasena">Contraseña</label>
+              <input type="password" id="contrasena" name="contrasena" required placeholder="•••••••" />
+            </div>
+            <button type="submit" class="btn-registro">Registrar</button>
+          </form>
+          <p id="mensajeRegistro" class="error-message"></p>
+        </div>
+      </div>
+    </main>
+    <div id="footer"></div>
+  </div>
+  <script type="module" src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/registro.js"></script>
+</body>
+</html>
